@@ -21,7 +21,7 @@ pipeline {
 
         stage('Maven Build & Test') {
             steps {
-                sh 'mvn -B clean package'
+                bat 'mvn -B clean package'
             }
             post {
                 always {
@@ -32,8 +32,8 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker version'
-                sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} -t ${IMAGE_NAME}:latest .'
+                bat 'docker version'
+                bat 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} -t ${IMAGE_NAME}:latest .'
             }
         }
 
