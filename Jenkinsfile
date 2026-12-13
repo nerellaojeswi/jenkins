@@ -40,14 +40,14 @@ pipeline {
         stage('Docker Run') {
             steps {
                 // --rm removes the container after it finishes; output shows in Console Output
-                sh 'docker run --rm ${IMAGE_NAME}:${IMAGE_TAG}'
+                bat 'docker run --rm ${IMAGE_NAME}:${IMAGE_TAG}'
             }
         }
     }
 
     post {
         always {
-            sh 'docker image ls ${IMAGE_NAME} || true'
+            bat 'docker image ls ${IMAGE_NAME} || true'
         }
         success { echo 'Pipeline finished: Git -> Maven -> Docker all OK!' }
         failure { echo 'Pipeline failed - check the stage logs above.' }
